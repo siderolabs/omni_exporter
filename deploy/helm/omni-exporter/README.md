@@ -11,7 +11,7 @@ A Helm chart to deploy the Prometheus exporter for Sidero Omni
 Create a read-only Omni service account (the `Reader` role is enough):
 
 ```sh
-omnictl serviceaccount create --use-user-role=false --role=Reader omni-exporter
+omnictl serviceaccount create --role=Reader omni-exporter
 ```
 
 Store the printed key in a secret and install the chart against your Omni endpoint:
