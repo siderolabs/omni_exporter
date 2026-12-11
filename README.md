@@ -15,11 +15,10 @@ All metrics of this exporter use the `omni_exporter_` prefix, so the two sets ne
 Create a read-only service account on your Omni instance:
 
 ```sh
-omnictl serviceaccount create --use-user-role=false --role=Reader omni-exporter
+omnictl serviceaccount create --role=Reader omni-exporter
 ```
 
 The `Reader` role is enough for everything the exporter reads, do not give it more.
-Note that `--use-user-role` defaults to true, which would clone the role of the user running the command instead.
 
 The command prints an `OMNI_SERVICE_ACCOUNT_KEY`.
 Run the exporter with it:
