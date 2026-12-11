@@ -21,7 +21,6 @@ import (
 	"github.com/cosi-project/runtime/pkg/safe"
 	"github.com/cosi-project/runtime/pkg/state"
 	"github.com/cosi-project/runtime/pkg/state/impl/inmem"
-	"github.com/cosi-project/runtime/pkg/state/impl/namespaced"
 	protobufclient "github.com/cosi-project/runtime/pkg/state/protobuf/client"
 	protobufserver "github.com/cosi-project/runtime/pkg/state/protobuf/server"
 	"github.com/prometheus/client_golang/prometheus"
@@ -341,7 +340,7 @@ func TestCollectStoreNotReady(t *testing.T) {
 	t.Parallel()
 
 	ctx := t.Context()
-	st := state.WrapCore(namespaced.NewState(inmem.Build))
+	st := state.WrapCore(inmem.NewState())
 
 	overallStatus := omni.NewEtcdBackupOverallStatus()
 	overallStatus.TypedSpec().Value.ConfigurationName = "s3"

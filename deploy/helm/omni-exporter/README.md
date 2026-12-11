@@ -35,7 +35,7 @@ The bundled dashboard selects them by their `job` label.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Sidero Labs | <info@siderolabs.com> | <https://www.siderolabs.com> |
 

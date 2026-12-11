@@ -12,7 +12,6 @@ import (
 	"github.com/cosi-project/runtime/pkg/resource"
 	"github.com/cosi-project/runtime/pkg/state"
 	"github.com/cosi-project/runtime/pkg/state/impl/inmem"
-	"github.com/cosi-project/runtime/pkg/state/impl/namespaced"
 	"github.com/siderolabs/omni/client/api/omni/specs"
 	"github.com/siderolabs/omni/client/pkg/omni/resources/omni"
 	"github.com/stretchr/testify/require"
@@ -51,7 +50,7 @@ func (s *hookedState) Get(ctx context.Context, ptr resource.Pointer, opts ...sta
 func newTestCoreState(ctx context.Context, t *testing.T) state.CoreState {
 	t.Helper()
 
-	coreState := namespaced.NewState(inmem.Build)
+	coreState := inmem.NewState()
 	st := state.WrapCore(coreState)
 
 	clusterStatus := omni.NewClusterStatus("talos-default")
